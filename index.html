@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry 💜</title>
+
+<!-- AOS LIBRARY -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+
+/* ===== BACKGROUND ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #6a11cb, #8e2de2, #4a00e0, #7f00ff);
+    background-size: 400% 400%;
+    animation: bg 10s ease infinite;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes bg {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* ===== CENTER ===== */
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* ===== CARD ===== */
+.card {
+    width: 90%;
+    max-width: 380px;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+#yes {
+    background: #22c55e;
+    color: white;
+}
+
+#no {
+    background: #ef4444;
+    color: white;
+    position: absolute;
+}
+
+/* ===== HEARTS ===== */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 6s linear;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+/* fade */
+.fade {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MAIN CARD -->
+<div class="center fade">
+    <div class="card" data-aos="zoom-in">
+
+        <h2 data-aos="fade-up">Oyee Bawli</h2>
+
+        <p data-aos="fade-up" data-aos-delay="200">
+            Axha na suno na dekho meray sy glti hogyi hai ab to maaf krdo ab ainda kabhi glti nhi karoonga promise aha mujhay pta u tension mai agayi thi plzzzzzzzzzzzzzzzzzzzzz  maaf krdo u ko gussa krna krlo galiyaan daini dy do jo krna krlo pr aisay deewar na bano ab to choty sy bacchy ko maaf krdo bawli plzzz ab ainda sy dhihhan rakhoonga promise 💔😔😔
+        </p>
+
+        <button id="yes" onclick="yesClick()">Theek ❤️</button>
+        <button id="no" onmouseover="moveBtn()" ontouchstart="moveBtn()">Nahi 😢</button>
+
+    </div>
+
+    <footer style="
+    position: fixed;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.8;
+    color: white;
+    font-weight: 500;
+    letter-spacing: 1px;
+">
+    Sorry from Panda 🐼
+</footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+AOS.init();
+
+// YES CLICK
+function yesClick(){
+    document.querySelector(".card").innerHTML =
+    "<h2>💜🥹</h2><p>thnkoooooooooooooooooo gndi bacchi maaf krny ky liye💜💜</p>";
+
+    // little celebration hearts burst
+    for(let i=0;i<20;i++){
+        createHeart();
+    }
+}
+
+// MOVE NO BUTTON
+function moveBtn(){
+    let btn = document.getElementById("no");
+    btn.style.top = Math.random()*80 + "vh";
+    btn.style.left = Math.random()*80 + "vw";
+}
+
+// FLOATING HEARTS
+setInterval(()=>{
+    createHeart();
+},300);
+
+function createHeart(){
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💜";
+    h.style.left = Math.random()*100 + "vw";
+    h.style.fontSize = (Math.random()*20+10)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+
+</script>
+
+</body>
+</html>
